@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ko" class="bg-[#05060b] text-slate-100 selection:bg-[#00f3ff]/30 selection:text-[#00f3ff]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>망나니 흥신소 - 카르디움 시티 데이터베이스</title>
+  <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Cyberpunk Scanlines & Grid Effects */
+    .cyber-grid {
+      background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center;
+    }
+    
+    .scanline {
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 0, 0, 0.3) 50%,
+        rgba(0, 0, 0, 0.3)
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Scrollbar Style */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05060a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1a1c23;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f3ff/40;
+    }
+
+    @keyframes pulse-border {
+      0%, 100% { border-color: rgba(0, 243, 255, 0.2); }
+      50% { border-color: rgba(0, 243, 255, 0.5); }
+    }
+    .pulsing-border {
+      animation: pulse-border 3s infinite;
+    }
+  </style>
+<script src="/_aistudio-iframe.js"></script></head>
+<body class="min-h-screen relative overflow-x-hidden cyber-grid font-sans text-slate-100">
+  
+  <!-- Retro scanline overlay -->
+  <div class="absolute inset-0 scanline pointer-events-none opacity-5 z-50"></div>
+
+  <!-- HEADER -->
+  <header class="border-b border-[#00f3ff]/15 bg-[#0a0c10]/95 backdrop-blur-md relative z-10">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      
+      <!-- Logo / Title -->
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-gradient-to-br from-[#ff0055] to-[#00f3ff] rounded border border-[#00f3ff]/20 shadow-[0_0_15px_rgba(0,243,255,0.3)]">
+          <!-- Shield Icon SVG -->
+          <svg class="w-8 h-8 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-2">
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-[#00f3ff] to-[#ff0055] font-display uppercase">
+              망나니 흥신소
+            </h1>
+            <span class="text-xs bg-[#00f3ff]/10 border border-[#00f3ff]/30 text-[#00f3ff] font-mono px-2 py-0.5 rounded">
+              C_IB_NET v3.8
+            </span>
+          </div>
+          <p class="text-[9px] font-mono text-slate-500 tracking-widest mt-0.5 uppercase">
+            CARDIUM CITY INFORMATIONAL ARCHIVES
+          </p>
+        </div>
+      </div>
+
+      <!-- Core Info Banner -->
+      <div class="flex gap-4 font-mono text-[11px] bg-[#05060a] p-3 text-slate-400 rounded border border-[#1a1c23] max-w-md">
+        <!-- Info icon SVG -->
+        <svg class="w-5 h-5 text-[#00f3ff] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div>
+          <span class="font-bold text-slate-200">기밀 열람 수칙:</span> 가상의 미래 카르디움 시티 관례 기록 데이터베이스이다. 본 데크의 정보들은 256비트 암호화 렌즈 보정 상태이며 위반 적발 시 크라운 구역 특별 검문에 따라 기억 소각 처분된다.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CYBER HUD SYSTEM BROADCAST PANEL -->
+  <div class="border-b border-[#00f3ff]/30 bg-[#0a0c14] relative z-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4 p-4 font-mono text-xs text-[#c0c5d0]">
+      
+      <!-- Block 1: Access Status -->
+      <div class="flex items-center space-x-3 bg-[#05060a] p-3 border border-[#00f3ff]/20 rounded">
+        <div class="p-2 bg-[#00f3ff]/10 rounded border border-[#00f3ff]/40 relative">
+          <!-- CPU SVG Icon -->
+          <svg class="w-5 h-5 text-[#00f3ff] animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+          </svg>
+          <span class="absolute top-1 right-1 flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00f3ff] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00f3ff]"></span>
+          </span>
+        </div>
+        <div>
+          <div class="font-bold text-slate-200 tracking-wider flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 bg-[#00f3ff] rounded-full animate-ping"></span>
+            CARDIUM MAIN NODE CONNECT
+          </div>
+          <div class="text-[10px] text-slate-500 tracking-widest flex items-center gap-1">
+            IP: 127.0.0.1 // PORT: 3000
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 2: Live Clock -->
+      <div class="flex items-center space-x-3 bg-[#05060a] p-3 border border-amber-500/25 rounded">
+        <div class="p-2 bg-amber-500/10 rounded border border-amber-500/35">
+          <!-- Activity SVG Icon -->
+          <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <div>
+          <div id="live-clock" class="text-amber-400 font-mono text-[11px] font-semibold tracking-wider">
+            SYSTEM INITIATING...
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 3: Dynamic Audio Frequency Simulation -->
+      <div class="flex flex-col justify-between bg-[#05060a] p-3 border border-[#ff0055]/20 rounded col-span-1">
+        <div class="flex items-center justify-between mb-1">
+          <span class="font-bold text-slate-200 tracking-wider flex items-center gap-1">
+            AUDIO CHNL ACTIVE
+          </span>
+          <span class="text-[10px] text-[#ff0055] tracking-widest" id="frequency-db">84.2 dB</span>
+        </div>
+        <div class="flex items-end gap-[2px] h-6 overflow-hidden pt-1" id="bars-container">
+          <!-- Bars are generated via JS -->
+        </div>
+      </div>
+
+      <!-- Block 4: Realtime Log Feed -->
+      <div class="bg-[#05060a] p-2.5 border border-[#00f3ff]/10 rounded flex flex-col justify-between max-h-[64px] overflow-hidden">
+        <div class="flex items-center justify-between text-[10px] text-slate-500 border-b border-[#1a1c23] pb-1 mb-1">
+          <span class="flex items-center gap-1">
+            <svg class="w-3 h-3 text-[#00f3ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            REALTIME DEC-FEEDS
+          </span>
+          <span class="text-[#00f3ff]">● LIVE</span>
+        </div>
+        <div class="overflow-hidden flex-1" id="log-feed">
+          <div class="flex gap-1 items-start text-[10px] uppercase font-mono leading-none py-0.5">
+            <span class="text-slate-500">02:14:10</span>
+            <span class="px-1 text-[8px] font-bold rounded bg-[#00f3ff]/10 text-[#00f3ff]">SYS</span>
+            <span class="text-[#c0c5d0] truncate" id="log-message">카르디움 메인서버 접속 중...</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 py-8 relative z-10 space-y-8">
+    
+    <!-- LORE INTRO CARD (Worldview Summary) -->
+    <div class="space-y-6">
+      <div class="bg-[#0a0c14]/90 p-6 rounded-lg border border-[#00f3ff]/15 relative backdrop-blur-md">
+        <!-- Corner Decors -->
+        <div class="absolute top-2 left-2 w-1.5 h-1.5 border-t border-l border-[#00f3ff]/40"></div>
+        <div class="absolute top-2 right-2 w-1.5 h-1.5 border-t border-r border-[#00f3ff]/40"></div>
+        <div class="absolute bottom-2 left-2 w-1.5 h-1.5 border-b border-l border-[#00f3ff]/40"></div>
+        <div class="absolute bottom-2 right-2 w-1.5 h-1.5 border-b border-r border-[#00f3ff]/40"></div>
+        
+        <div class="space-y-3">
+          <span class="text-[10px] text-[#ff0055] font-mono tracking-widest uppercase block font-bold">WORLDVIEW CHRONICLE // 도시 핵심 세계관</span>
+          <h2 class="text-xl font-bold text-slate-200 uppercase">
+            과도한 기계 공학의 오작동, 수직에 갇혀버린 자본도시 <span class="text-[#00f3ff] font-bold">카르디움 (Cardium)</span>
+          </h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 text-xs text-slate-300 leading-relaxed font-mono">
+            <div class="space-y-4 border-l border-[#00f3ff]/20 pl-4">
+              <div>
+                <span class="text-[#00f3ff] font-bold">-</span>
+                <p class="mt-1">미래 및 사이버펑크 배경의 카르디움 시티(캐릭터들은 통칭 &apos;시티&apos;라고 부름)</p>
+              </div>
+              <div>
+                <span class="text-[#00f3ff] font-bold">-</span>
+                <p class="mt-1">과도한 기술의 발전에 사회 전반이 따라오지 못하고 소수만 재벌·권력층으로 거듭났다</p>
+              </div>
+              <div>
+                <span class="text-[#00f3ff] font-bold">-</span>
+                <p class="mt-1">AI·사이보그·신체개조 등이 사회적으로 극히 자연스럽게 받아들여지고 여겨진다</p>
+              </div>
+            </div>
+            <div class="space-y-4 border-l border-[#ff0055]/20 pl-4">
+              <div>
+                <span class="text-[#ff0055] font-bold">-</span>
+                <p class="mt-1">정치인보다 대형 메가코프 등 기업 대표의 공식 권한이 사회적으로 더 크다</p>
+              </div>
+              <div>
+                <span class="text-[#ff0055] font-bold">-</span>
+                <p class="mt-1">센트럴에서 언더로의 통행은 자유로우나, 대개 서로의 구역으로 들어가기 싫어한다</p>
+              </div>
+              <div>
+                <span class="text-[#ff0055] font-bold">-</span>
+                <p class="mt-1">화폐 환율은 2024년 수준을 유지하여 최저시급은 15,000원 정도이다</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISTRICT AREA SECTION -->
+    <div class="space-y-6">
+      
+      <!-- Sector banner header -->
+      <div class="bg-[#0a0c10] border border-[#00f3ff]/15 rounded-lg p-4 font-mono flex items-start gap-3 relative overflow-hidden backdrop-blur-md">
+        <!-- Layers SVG Icon -->
+        <svg class="w-5 h-5 text-[#00f3ff] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+        </svg>
+        <div class="space-y-1 font-sans">
+          <span class="text-[10px] text-[#00f3ff] tracking-widest font-bold uppercase block font-mono">CARDIUM STRUCT INDEX // 지역구분</span>
+          <p class="text-xs text-slate-300 font-sans leading-relaxed">
+            카르디움 시티는 자본과 철저한 사회적 신분에 따라 <span class="text-white font-bold">3개의 수직 계층 구역</span>으로 엄격히 나뉜다. 시티는 위로 솟아오른 거대한 수직 건축 구조물로 형성되어 있으며, 거주 영역의 높낮이를 기준으로 각각 <span class="text-[#00f3ff] font-bold">1층, 2층, 3층</span>이라는 숫자로 부르기도 기재한다.
+          </p>
+        </div>
+        <div class="absolute top-2 right-2 flex items-center gap-1 opacity-40">
+          <span class="w-1.5 h-1.5 bg-[#00f3ff] rounded-full animate-ping"></span>
+          <span class="text-[8px] text-slate-500 font-mono font-bold tracking-widest">MAPS_V.2</span>
+        </div>
+      </div>
+
+      <!-- Main Skyscraper display grids -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Level Buttons Panel (col-span-4) -->
+        <div class="md:col-span-4 flex flex-col justify-between bg-[#0a0c14] border border-[#1a1c23] rounded-lg p-5 relative select-none">
+          <div class="mb-4">
+            <span class="text-[9px] text-slate-500 font-mono tracking-widest block uppercase font-bold">STRUCTURAL HEIGHT MAP // 수직 구조 (클릭 구역 확인)</span>
+          </div>
+
+          <!-- Buttons Stack -->
+          <div class="flex-1 flex flex-col gap-4 justify-center">
+            
+            <!-- button crown 3F -->
+            <button onclick="selectDistrict('crown')" id="btn-crown" class="w-full text-left p-4 rounded-lg border transition-all cursor-pointer relative group border-amber-500 text-amber-400 bg-[#1e1710] shadow-[0_0_15px_rgba(245,158,11,0.15)]">
+              <div class="absolute top-1 right-2 text-[8px] font-mono tracking-widest text-amber-500 opacity-60 block font-bold">S-LEVEL 3F</div>
+              <div class="flex items-center gap-3">
+                <span id="badge-crown" class="w-8 h-8 rounded flex items-center justify-center font-bold font-mono text-sm border bg-amber-500/20 border-amber-500 text-amber-400">3F</span>
+                <div>
+                  <h4 class="font-bold text-xs tracking-wider font-mono">CROWN_크라운 (최상층)</h4>
+                  <p class="text-[9px] opacity-80 mt-0.5">상류 지배층 전용 구역 (인구 5%)</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- button central 2F -->
+            <button onclick="selectDistrict('central')" id="btn-central" class="w-full text-left p-4 rounded-lg border transition-all cursor-pointer relative group bg-[#05060a]/80 border-slate-900 hover:border-[#00f3ff]/40 text-slate-500 hover:text-slate-300">
+              <div class="absolute top-1 right-2 text-[8px] font-mono tracking-widest text-[#00f3ff] opacity-60 block font-bold">M-LEVEL 2F</div>
+              <div class="flex items-center gap-3">
+                <span id="badge-central" class="w-8 h-8 rounded flex items-center justify-center font-bold font-mono text-sm border bg-slate-950 border-slate-800 text-slate-500">2F</span>
+                <div>
+                  <h4 class="font-bold text-xs tracking-wider font-mono">CENTRAL_센트럴 (중간층)</h4>
+                  <p class="text-[9px] opacity-80 mt-0.5">네온 광고와 고단한 회사원 (인구 40%)</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- button under 1F -->
+            <button onclick="selectDistrict('under')" id="btn-under" class="w-full text-left p-4 rounded-lg border transition-all cursor-pointer relative group bg-[#05060a]/80 border-slate-900 hover:border-[#ff0055]/40 text-slate-500 hover:text-slate-300">
+              <div class="absolute top-1 right-2 text-[8px] font-mono tracking-widest text-[#ff0055] opacity-60 block font-bold">L-LEVEL 1F</div>
+              <div class="flex items-center gap-3">
+                <span id="badge-under" class="w-8 h-8 rounded flex items-center justify-center font-bold font-mono text-sm border bg-slate-950 border-slate-800 text-slate-500">1F</span>
+                <div>
+                  <h4 class="font-bold text-xs tracking-wider font-mono">UNDER_언더 (도시 최하층)</h4>
+                  <p class="text-[9px] opacity-80 mt-0.5">버림받은 고철 및 암시장 (인구 55%)</p>
+                </div>
+              </div>
+            </button>
+
+          </div>
+
+          <div class="border-t border-[#1a1c23] mt-4 pt-3 flex justify-between items-center text-[8px] text-slate-600 font-mono leading-none">
+            <span>VERTICAL EXPANSION: ACTIVE</span>
+            <span>GRID: BALANCED</span>
+          </div>
+        </div>
+
+        <!-- Detail Screen Panel (col-span-8) -->
+        <div class="md:col-span-8 bg-[#0a0c10] border border-[#1a1c23] rounded-lg p-6 flex flex-col justify-between relative overflow-hidden">
+          
+          <!-- Colored gradient top line -->
+          <div id="district-gradient-highlight" class="absolute top-0 left-0 right-0 h-10 bg-gradient-to-b from-amber-500 opacity-10 pointer-events-none"></div>
+
+          <div class="space-y-4 flex-1">
+            
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/60 pb-3">
+              <div>
+                <span id="district-level-badge" class="text-[9px] font-bold tracking-widest uppercase font-mono text-amber-500">
+                  3층 (S-LEVEL) - SECTOR DOSIER
+                </span>
+                <h3 id="district-name" class="text-lg font-bold text-white mt-0.5">크라운 (Crown)</h3>
+                <p id="district-subtitle" class="text-slate-400 text-xs mt-0.5">도시 최상층 / 지배 계급의 낙원</p>
+              </div>
+              <div class="flex gap-2 font-mono text-[9px] bg-[#05060a] p-1.5 rounded border border-slate-900">
+                <span class="border-r border-slate-900 pr-2">
+                  <strong class="text-slate-400">인구 비율:</strong> <span id="district-pop" class="text-white">총인구의 5%</span>
+                </span>
+                <span>
+                  <strong class="text-slate-400">보안 등급:</strong> <span id="district-security" class="text-amber-500">특급 보안 (신분 미소지자 출입금지)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Bulleted Descriptions -->
+            <div class="space-y-3.5 text-xs text-slate-300 leading-relaxed bg-[#05060a]/60 p-4.5 rounded border border-slate-900">
+              <div class="space-y-2.5" id="district-bullets">
+                <!-- Bullet elements populated via JS -->
+              </div>
+              <div class="flex items-center gap-1.5 pt-2 text-[10px] text-slate-500 font-mono border-t border-slate-950">
+                <!-- Eye icon SVG -->
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                <span id="district-environment-text">주요 환경 특징: 인공 햇빛 및 인공 날씨 제어 시스템 유지</span>
+              </div>
+            </div>
+
+            <!-- Major Places -->
+            <div class="space-y-3 pt-2">
+              <span class="text-[10px] text-slate-500 font-mono tracking-widest block uppercase font-bold">🎯 구체적 장소 (KEY PLACES)</span>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3" id="district-places-grid">
+                <!-- Filled via JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- MAIN ORGANIZATIONS DISPLAY -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Card Novatech -->
+      <div class="bg-[#0a0c14] border border-[#00f3ff]/15 hover:border-[#00f3ff]/40 p-5 rounded-lg flex flex-col justify-between space-y-4 shadow-xl transition-all hover:-translate-y-1 relative group">
+        <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#00f3ff] to-transparent"></div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30 font-mono px-1.5 py-0.5 rounded uppercase font-bold">MEGACORP // 최고 재벌가</span>
+            <span class="text-[9px] text-[#00f3ff] font-mono font-bold">영향력: OVERWHELMING</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-100">노바테크 (NOVATECH)</h4>
+          <p class="text-xs text-slate-300 leading-relaxed font-sans font-light">
+            시티 대부분의 AI와 사이보그 제작 유통을 독점하는 최고 지위 메가코프이다. 표면상 정치 불간섭 개발 노선을 표방하지만 실상은 도시 사법 입법에 거대한 영향력을 투사하는 실질 지배 세력이다.
+          </p>
+        </div>
+        <div class="border-t border-slate-900/60 pt-3 flex items-center justify-between text-[10px] text-slate-500 font-mono">
+          <span>ID: novatech_cybernetics</span>
+          <span class="text-[#00f3ff] font-bold">● ACTIVE CHRONO</span>
+        </div>
+      </div>
+
+      <!-- Card Nightwalkers -->
+      <div class="bg-[#0a0c14] border border-[#ff0055]/15 hover:border-[#ff0055]/40 p-5 rounded-lg flex flex-col justify-between space-y-4 shadow-xl transition-all hover:-translate-y-1 relative group">
+        <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#ff0055] to-transparent"></div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] bg-[#ff0055]/10 text-[#ff0055] border border-[#ff0055]/30 font-mono px-1.5 py-0.5 rounded uppercase font-bold">MERC NETWORK // 용병대 목록</span>
+            <span class="text-[9px] text-[#ff0055] font-mono font-bold">영향력: VOLATILE</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-100">나이트워커 (NIGHTWALKERS)</h4>
+          <p class="text-xs text-slate-300 leading-relaxed font-sans font-light">
+            언더 구역 기반 분산 기동 용병 조직망이다. 의뢰 대가를 취득하고 파괴 암살, 기업 보안 해킹 등 격조 높은 하수인 업무를 처리한다. 슬럼가 사람들에겐 공포와 원망을 야기하지만 고액 미션을 일궈내면 상층 입성이 가능하다는 풍문으로 인해 인력이 끊이지 않는다.
+          </p>
+        </div>
+        <div class="border-t border-slate-900/60 pt-3 flex items-center justify-between text-[10px] text-slate-500 font-mono">
+          <span>ID: night_walker_sync</span>
+          <span class="text-[#ff0055] font-bold">● ACTIVE REBEL</span>
+        </div>
+      </div>
+
+      <!-- Card Police -->
+      <div class="bg-[#0a0c14] border border-amber-500/15 hover:border-amber-500/40 p-5 rounded-lg flex flex-col justify-between space-y-4 shadow-xl transition-all hover:-translate-y-1 relative group">
+        <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-amber-500 to-transparent"></div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/30 font-mono px-1.5 py-0.5 rounded uppercase font-bold">FORCE // 공권력 대행</span>
+            <span class="text-[9px] text-amber-400 font-mono font-bold">영향력: MODERATE</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-100">경찰 (CARDIUM SECURITY)</h4>
+          <p class="text-xs text-slate-300 leading-relaxed font-sans font-light">
+            카르디움 시티 방호 수호를 명목으로 구성된 준정부 질서 제어망이다. 지하 구역 침투 집행율은 미미하나 간접적으로 최고 의회 정치가 대면 확률이 매우 높기에 인생 영전에 목마른 승급 지원자 군단이 모인다.
+          </p>
+        </div>
+        <div class="border-t border-slate-900/60 pt-3 flex items-center justify-between text-[10px] text-slate-500 font-mono">
+          <span>ID: cardium_security_hq</span>
+          <span class="text-amber-400 font-bold">● LAWFUL COV</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CHARACTER MANAGEMENT SECTION -->
+    <div class="space-y-6">
+      
+      <!-- Section header -->
+      <div class="flex items-center gap-2 border-b border-[#1a1c23] bg-[#0a0c14] p-4 rounded-t-lg font-mono">
+        <!-- Users SVG icon -->
+        <svg class="w-5 h-5 text-[#00f3ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        <span class="text-sm font-bold tracking-widest text-[#00f3ff] uppercase">Personnel_인물 소개 (<span id="total-chars-count">8</span>)</span>
+      </div>
+
+      <!-- Personnel Database Grid Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- LEFT: Filters and Character list scroll -->
+        <div class="lg:col-span-4 xl:col-span-5 space-y-4">
+          
+          <!-- Filters (Region and Keyword search) -->
+          <div class="bg-[#0a0c14] p-4 rounded-lg border border-[#00f3ff]/15 space-y-4 font-mono">
+            
+            <!-- Text Search input -->
+            <div class="space-y-1">
+              <label class="text-[9px] text-slate-500 uppercase tracking-widest font-bold">SEARCH INDIVID / 인명 키워드 검색</label>
+              <div class="relative">
+                <input
+                  type="text"
+                  id="char-search-input"
+                  oninput="updateCharacterList()"
+                  placeholder="이름, 역할, 특징, 백스토리 등 검색..."
+                  class="w-full bg-[#05060a] border border-[#1a1c23] hover:border-[#00f3ff]/30 focus:border-[#00f3ff] rounded px-3 py-1.5 text-xs text-slate-200 placeholder-slate-700 focus:outline-none transition-all font-sans"
+                >
+                <button
+                  id="search-clear-btn"
+                  onclick="clearSearch()"
+                  class="absolute right-2 top-1.5 text-[10px] text-[#ff0055] hover:text-[#ff0055]/80 active:scale-95 transition-all font-mono font-bold cursor-pointer hidden"
+                >
+                  CLEAR ×
+                </button>
+              </div>
+            </div>
+
+            <!-- Region Filter tabs -->
+            <div class="space-y-1">
+              <label class="text-[9px] text-slate-500 uppercase tracking-widest font-bold">RESIDENCE REGION / 서식 구역 필터</label>
+              <div class="flex flex-wrap gap-1">
+                <button onclick="setFilterRegion('ALL')" id="tab-ALL" class="px-2.5 py-1 rounded text-[10px] uppercase font-bold transition-all cursor-pointer bg-[#00f3ff]/15 text-[#00f3ff] border border-[#00f3ff]/50 shadow-[0_0_8px_rgba(0,243,255,0.15)]">ALL</button>
+                <button onclick="setFilterRegion('CROWN')" id="tab-CROWN" class="px-2.5 py-1 rounded text-[10px] uppercase font-bold transition-all cursor-pointer bg-[#05060a] text-slate-500 border border-[#1a1c23] hover:text-slate-400 hover:border-slate-700">CROWN</button>
+                <button onclick="setFilterRegion('CENTRAL')" id="tab-CENTRAL" class="px-2.5 py-1 rounded text-[10px] uppercase font-bold transition-all cursor-pointer bg-[#05060a] text-slate-500 border border-[#1a1c23] hover:text-slate-400 hover:border-slate-700">CENTRAL</button>
+                <button onclick="setFilterRegion('UNDER')" id="tab-UNDER" class="px-2.5 py-1 rounded text-[10px] uppercase font-bold transition-all cursor-pointer bg-[#05060a] text-slate-500 border border-[#1a1c23] hover:text-slate-400 hover:border-slate-700">UNDER</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Personnel listing grid with container height -->
+          <div class="space-y-2 max-h-[480px] overflow-y-auto pr-2">
+            <span class="text-[9px] font-mono text-slate-500 tracking-widest uppercase block mb-1">
+              INDEX CHRONICLES (인력 목록: <span id="filtered-chars-count">8</span>명)
+            </span>
+            
+            <div id="character-list-box" class="space-y-2">
+              <!-- Dynamically rendered via JavaScript -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Detailed personnel Dossier display -->
+        <div id="char-profile-container" class="lg:col-span-8 xl:col-span-7">
+          <div class="bg-[#0a0c14] border border-[#00f3ff]/20 rounded-lg overflow-hidden relative">
+            
+            <!-- Scanned neon highlight bounce effect line -->
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-[#00f3ff]/40 pointer-events-none animate-bounce"></div>
+
+            <!-- Profile Banner -->
+            <div class="bg-gradient-to-r from-[#05060a] to-[#0a0c14]/65 p-6 border-b border-[#1a1c23] flex flex-col md:flex-row gap-6 items-start relative">
+              
+              <!-- Portrait thumbnail -->
+              <div class="relative group mx-auto md:mx-0 flex-shrink-0 w-full md:w-60 lg:w-72">
+                <div 
+                  onclick="zoomActivePortrait()"
+                  class="w-[280] h-[280] aspect-[16/9] rounded-lg border-2 border-[#1a1c23] overflow-hidden bg-[#05060a] relative shadow-inner cursor-pointer group"
+                  title="원본 이미지를 배율 유지하여 확대해서 보기 (Click to zoom)"
+                >
+                  <img
+                    id="char-portrait"
+                    src="https://raw.githubusercontent.com/ibinno0810/cyber/refs/heads/main/Xavier.png"
+                    alt="Xavier"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  >
+                  <!-- Zoom hover tip -->
+                  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                    <span class="text-[11px] font-mono text-white tracking-wider px-2 py-1 bg-black/75 border border-[#00f3ff] rounded shadow-[0_0_8px_rgba(0,243,255,0.4)]">
+                      CLICK TO ZOOM 🔍
+                    </span>
+                  </div>
+                  <!-- Targeting decoration corners -->
+                  <div class="absolute inset-0 border border-[#00f3ff]/20 pointer-events-none"></div>
+                  <div class="absolute top-2 left-2 w-2 h-2 border-t border-l border-[#00f3ff]/60"></div>
+                  <div class="absolute top-2 right-2 w-2 h-2 border-t border-r border-[#00f3ff]/60"></div>
+                  <div class="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-[#00f3ff]/60"></div>
+                  <div class="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-[#00f3ff]/60"></div>
+                </div>
+
+                <div class="text-center mt-2">
+                  <span id="char-sys-id" class="text-[9px] font-mono text-slate-500 bg-[#05060a] px-2 py-0.5 rounded border border-[#1a1c23]">
+                    S-UNIT: #XAVIER072
+                  </span>
+                </div>
+              </div>
+
+              <!-- Metadata content text -->
+              <div class="flex-1 space-y-3 text-center md:text-left">
+                <div class="border-b border-[#1a1c23] pb-2">
+                  <h3 class="text-2xl font-bold tracking-wider text-slate-100 flex flex-col md:flex-row md:items-baseline justify-center md:justify-start gap-2">
+                    <span id="char-name">제이비어</span>
+                    <span id="char-eng-name" class="text-sm text-[#00f3ff] font-mono font-medium tracking-normal">(Xavier)</span>
+                  </h3>
+                  <p id="char-role" class="text-xs text-[#ff0055] font-mono tracking-wider font-semibold mt-1">노바테크 CEO</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-mono text-left max-w-sm">
+                  <div>
+                    <span class="text-slate-500 uppercase text-[10px]">AGE // 연령</span>
+                    <p id="char-age" class="text-slate-300 font-medium">29세</p>
+                  </div>
+                  <div>
+                    <span class="text-slate-500 uppercase text-[10px]">HEIGHT // 신장</span>
+                    <p id="char-height" class="text-slate-300 font-medium">180cm</p>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="text-slate-500 uppercase text-[10px] flex items-center gap-1">
+                      <!-- Map Pin icon -->
+                      <svg class="w-3 h-3 text-[#00f3ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      </svg>
+                      PHYSICAL LOCATION // 거점
+                    </span>
+                    <p id="char-residence" class="text-slate-300 font-medium truncate">크라운 구역 거주</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Detailed profile tabs content -->
+            <div class="p-6 space-y-6">
+              
+              <!-- Growth background history -->
+              <div class="space-y-2">
+                <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                  <!-- File text icon -->
+                  <svg class="w-3.5 h-3.5 text-[#ff0055]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                  </svg>
+                  DECRYPTED HISTORY LOG (성장 연혁 및 배경)
+                </span>
+                <p id="char-background" class="text-slate-300 text-sm leading-relaxed text-justify font-sans font-light bg-[#05060a]/60 p-4 rounded border border-[#1a1c23]">
+                           <!-- Injected via JS -->
+                </p>
+              </div>
+
+              <!-- Two-column lists: Exterior Features & Psych personality -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Physical Features (외모) -->
+                <div class="p-4 rounded-lg bg-[#05060a]/80 border border-[#1a1c23] space-y-3">
+                  <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1">
+                    <!-- CheckSquare icon -->
+                    <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                    EXTERNAL PROFILES (신체 외양 특징)
+                  </span>
+                  <ul id="char-exterior-list" class="space-y-1.5 font-sans font-light text-xs text-slate-300">
+                    <!-- Injected via JS -->
+                  </ul>
+                </div>
+
+                <!-- Personality traits (성격) -->
+                <div class="p-4 rounded-lg bg-[#05060a]/80 border border-[#1a1c23] space-y-3">
+                  <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1">
+                    <!-- Sparkles icon -->
+                    <svg class="w-3.5 h-3.5 text-[#00f3ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                    </svg>
+                    PSYCH SYNDROME (인격 및 핵심 성향)
+                  </span>
+                  <ul id="char-personality-list" class="space-y-1.5 font-sans font-light text-xs text-slate-300">
+                    <!-- Injected via JS -->
+                  </ul>
+                </div>
+
+              </div>
+
+              <!-- Special features unique traits -->
+              <div class="p-4 rounded-lg bg-[#05060a]/80 border border-[#1a1c23] space-y-2">
+                <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1">
+                  <!-- Zap icon -->
+                  <svg class="w-3.5 h-3.5 text-[#ff0055]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                  CORE CHARACTER BIOMETRICS (핵심 세부 특징)
+                </span>
+                <ul id="char-traits-list" class="space-y-2 font-sans font-light text-xs text-slate-300">
+                  <!-- Injected via JS -->
+                </ul>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="image-lightbox" onclick="closeLightbox()" class="fixed inset-0 bg-black/95 flex-col items-center justify-center p-4 z-[9999] cursor-pointer hidden">
+    <div class="absolute top-4 right-4 text-[10px] text-slate-400 font-mono tracking-widest uppercase bg-black/60 px-3 py-1.5 border border-slate-700/50 rounded z-10">
+      [ CLICK ANYWHERE TO CLOSE ]
+    </div>
+    <div class="relative max-w-6xl w-full rounded-lg border border-[#00f3ff]/30 bg-black p-1 md:p-2 shadow-[0_0_40px_rgba(0,243,255,0.3)]" onclick="event.stopPropagation()">
+      <img id="lightbox-zoom-img" src="" alt="Dossier zoom" class="w-full h-auto max-h-[80vh] rounded object-contain mx-auto">
+      <div class="mt-3 p-3 bg-[#0a0c14] border border-[#1a1c23] rounded flex flex-col sm:flex-row items-center justify-between gap-2 font-mono">
+        <div class="flex items-center gap-2">
+          <span id="lightbox-char-title" class="text-[#00f3ff] font-bold text-sm sm:text-base">제이비어 (Xavier)</span>
+          <span id="lightbox-char-subtitle" class="text-slate-400 text-xs">— 노바테크 CEO</span>
+        </div>
+        <div id="lightbox-char-meta" class="text-[10px] text-slate-500 bg-black/50 px-2 py-1 rounded">
+          RESIDENCE: 크라운 구역 거주 | HEIGHT: 180cm
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#1a1c23] bg-[#05060a] py-8 mt-12 font-mono text-center text-xs text-slate-600 space-y-2 relative z-10">
+    <div class="flex justify-center items-center gap-2">
+      <span class="h-1.5 w-1.5 bg-[#00f3ff] rounded-full animate-ping"></span>
+      <span>CARDIUM INVESTIGATION DATABASE PROTOCOL SECURE CONNECTION // ACTIVE</span>
+    </div>
+    <p class="font-sans font-light">망나니 흥신소 - 카르디움 시티 데이터베이스 아카이브 및 가상 시뮬레이터 (Standalone Version)</p>
+    <div class="text-[10px] text-slate-700">
+      SYSTEM_AGENT: GOOGLE_DEEPMIND_ANTIGRAVITY // OFFLINE_COMPATIBLE: TRUE
+    </div>
+  </footer>
+
+  <!-- DATABASE AND SCRIPT ENGINE -->
+  <script>
+    // 1. Lore data
+    const DISTRICTS_DATA = {
+      crown: {
+        id: 'crown',
+        level: '3층 (S-LEVEL)',
+        name: '크라운 (Crown)',
+        sub: '도시 최상층 / 지배 계급의 낙원',
+        population: '총인구의 5%',
+        environment: '인공 햇빛 및 인공 날씨 제어 시스템 유지',
+        security: '특급 보안 (신분 미소지자 출입금지)',
+        descPoints: [
+          '부와 신분에 따라 철저히 구획화된 카르디움의 3층이자 최상층 지대이다.',
+          '고성능 기후 조절 콘솔을 통해 연중 쾌적한 인공 햇빛과 인공 날씨가 완벽하게 유지된다.',
+          '시티 전체 인구의 단 5%인 최고 경영진과 유력 정치인들이 부와 메가코프 권력을 독점하고 있다.',
+          '이곳의 아이들은 평범한 양육 과정을 거치지 않으며, 유전 공학적으로 정교하게 설계되어 태어난다.',
+          '체제에 위해가 되는 위험 인물들은 조용히 삭제되어 기억 소각 후 언더 구역 쓰레기장에 소각된다는 소문이 있다.',
+          '철저한 신분 보증 카드가 없는 자는 출입이 완전히 금지된다.'
+        ],
+        places: [
+          {
+            name: '에덴스파이어 (Edenspire)',
+            iconColor: 'text-amber-400',
+            iconPath: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+            desc: '인구 5%의 최상류층 주거 빌딩. 철통 경비로 외부인을 통제함.'
+          },
+          {
+            name: '의회청 (Council Hall)',
+            iconColor: 'text-amber-400',
+            iconPath: 'M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01',
+            desc: '연합 메가코프 통치 기구. 시티 법률 및 핵심 경제 정책을 결정함.'
+          },
+          {
+            name: '검문소 (Checkpoint)',
+            iconColor: 'text-amber-400',
+            iconPath: 'M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+            desc: '엄격히 작동하는 보안 관문. 군사화 경비를 우회하는 틈이 존재함.'
+          }
+        ]
+      },
+      central: {
+        id: 'central',
+        level: '2층 (M-LEVEL)',
+        name: '센트럴 (Central)',
+        sub: '도시 중간층 / 네온의 회랑',
+        population: '총인구의 40%',
+        environment: '현란한 네온 광고판, 대규모 복합 중력 교통망',
+        security: '보통 수준의 기업 사법권 발동',
+        descPoints: [
+          '도시의 2층에 해당하는 중간 주거 기둥 벨트이다.',
+          '전체 시티 인구의 약 40%가 정착해 살아가고 있는 중심 영역이다.',
+          '온 사방이 화려한 네온사인, 홀로그램 광고판, 도심 전철망으로 가득 차 있다.',
+          '일반 회사원, 기술자, 군인 및 중산층들이 주로 정착하여 바쁜 일상을 보낸다.',
+          '한 계단이라도 위로 올라가기 위해 끊임없는 무한 경쟁이 당연시되는 사회 구조이다.',
+          '가상 SNS 네트워크가 지극히 발달하여 유행과 타인의 시선에 아주 민감하다.'
+        ],
+        places: [
+          {
+            name: '네온스퀘어 (Neon Square)',
+            iconColor: 'text-[#00f3ff]',
+            iconPath: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
+            desc: '화려한 가상 홀로그램 광고로 가득 찬 상업 대광장이자 시티의 허브.'
+          },
+          {
+            name: '블루코어 금융지구 (Bluecore)',
+            iconColor: 'text-[#00f3ff]',
+            iconPath: 'M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01',
+            desc: '네트워크 경제와 가상자산 중심지. 해커들이 노리는 대표 표적.'
+          }
+        ]
+      },
+      under: {
+        id: 'under',
+        level: '1층 (L-LEVEL)',
+        name: '언더 (Under)',
+        sub: '도시 최하층 / 무법지대 슬럼',
+        population: '총인구의 55%',
+        environment: '공업용 유독 가스 운무 및 윤활유 폐수 낙석',
+        security: '치안 부재 (카르텔 실질 통제)',
+        descPoints: [
+          '시티 기저의 지하층에 위치한 1층 지대로, 유독 가스와 윤활유 폐수로 늘 오염되어 있다.',
+          '도시 인구의 과반이 넘는 약 55%의 빈곤하고 소외된 사람들이 이곳에 거주한다.',
+          '사설 도박장, 불법 복제 생체 약물 거래, 살인청부 카르텔이 실질적인 치안을 장악하고 있다.',
+          '주민들은 상류층(크라운 계급)과 메가코프를 상대로 뼈에 사무친 깊은 증오를 품고 있다.',
+          '공식적인 행정력과 정식 경찰 치안이 완전히 마비되어 시체가 나와도 아무도 찾아보지 않는다.'
+        ],
+        places: [
+          {
+            name: '제로마켓 (Zero Market)',
+            iconColor: 'text-[#ff0055]',
+            iconPath: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z',
+            desc: '불법 무기, 장기, 금지 AI 연산 부품 등이 비밀리에 뒤거래되는 지하 암시장.'
+          },
+          {
+            name: '러스트 야드 (Rust Yard)',
+            iconColor: 'text-[#ff0055]',
+            iconPath: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z',
+            desc: '로봇 폐기장. 시티 상부의 어두운 비밀 사건들이 묻히는 무덤 구역.'
+          }
+        ]
+      }
+    };
+
+    const CHARACTERS_DATA = [
+      {
+        id: 'xavier',
+        name: '제이비어',
+        engName: 'Xavier',
+        age: '29세',
+        height: '180cm',
+        role: '노바테크 CEO',
+        residence: '크라운 구역 거주',
+        avatarUrl: 'https://raw.githubusercontent.com/ibinno0810/cyber/refs/heads/main/Xavier.png',
+        exterior: [
+          '긴 짙은초록색 머리',
+          '금안',
+          '항상 웃고 다님 (입만)',
+          '뱀 같은 인상',
+          '하얀 피부',
+          '정장'
+        ],
+        personality: [
+          '겉으로는 예의 바르고 다정함',
+          '항상 침착하고 흐트러지지 않음',
+          '속내를 절대 쉽게 안 드러냄',
+          '사람을 계산적으로 관찰함',
+          '친절도 전략적으로 사용함'
+        ],
+        background: '노바테크의 후계자로 태어나 어릴 적부터 눈치 보고 분위기 맞추는 법을 배웠다. 시티의 이익을 위해 살아야 한다는 말에 가스라이팅을 당해, 시티를 위해 온갖 더러운 일이라도 감정 없이 하는 삐뚤어진 신념을 갖게 되었다.',
+        traits: [
+          '모든 사람을 도구로 봄',
+          '티는 안 내지만 언더 구역 사람들을 시티의 질을 망치는 사람이라 생각하여 탐탁지 않게 봄'
+        ]
+      },
+      {
+        id: 'eloy',
+        name: '엘로이',
+        engName: 'Eloy',
+        age: '28세',
+        height: '184cm',
+        role: '과학자',
+        residence: '크라운 구역 거주',
+        avatarUrl: 'https://raw.githubusercontent.com/ibinno0810/cyber/refs/heads/main/Elloy.png',
+        exterior: [
+          '갈색 머리',
+          '오렌지색 눈',
+          '머리에 고글',
+          '하얀색 공업용 자켓',
+          '큰 체격',
+          '순하고 다정한 인상'
+        ],
+        personality: [
+          '사람을 잘 챙기고 정 많음',
+          '순하고 친근한 댕댕이 느낌',
+          '세상의 어두운 면을 모르는 건 아니지만 그래도 체념하지 않고 자기 자리에서 최선을 다함',
+          '작은 선의와 희망을 믿음',
+          '은근히 멘탈이 단단한 타입'
+        ],
+        background: '평범한 크라운 구역 재벌가에서 태어나 살아가던 중 어릴 적 일찍 사회에 문제가 있다는 것을 깨달았다.',
+        traits: [
+          '자주 언더 구역으로 내려가 음식을 기부하거나 하기도 하고 그냥 구역을 구경하기도 함',
+          '신진기술의 연구를 담당하는 최연소 연구원으로 유명함'
+        ]
+      },
+      {
+        id: 'aidan',
+        name: '에이단',
+        engName: 'Aidan',
+        age: '27세',
+        height: '189cm',
+        role: '경찰',
+        residence: '센트럴 구역 거주',
+        avatarUrl: 'https://raw.githubusercontent.com/ibinno0810/cyber/refs/heads/main/Aidan.png',
+        exterior: [
+          '흑발',
+          '청안',
+          '근육질'
+        ],
+        personality: [
+          '말수가 적고 무게감 있음',
+          '원칙과 규율을 중요하게 여김',
+          '책임감이 굉장히 강함',
+          '사실 감정은 깊고 눈물도 많음',
+          '하지만 감정보다 의무를 우선하며 묵묵하게 버티며 자기 역할을 수행함'
+        ],
+        background: '센트럴 구역에 거주하며 질서와 규율을 지키는 책임감 강한 경찰로 근무하고 있다.',
+        traits: [
+          '연애 및 관계 경험 없음 (無)',
+          '직업적 책임감이 대단히 강함',
+          '단순히 신분 상승을 위해 경찰에 들어오는 사람들을 싫어함'
+        ]
+      },
+      {
+        id: 'lachlan',
+        name: '란클란',
+        engName: 'Lachlan',
+        age: '25세',
+        height: '182cm',
+        role: '무직',
+        residence: '센트럴 구역 거주중',
+        avatarUrl: 'https://github.com/ibinno0810/cyber/blob/main/Lachlan.png?raw=true',
+        exterior: [
+          '적발',
+          '적안',
+          '양아치상',
+          '목에 헤드폰'
+        ],
+        personality: [
+          '욱하는 성격이고 감정 표현이 직선적임',
+          '장난과 도발을 즐김',
+          '규칙, 통제, 간섭을 극도로 싫어함',
+          '자유롭게 사는 걸 가장 중요하게 여김',
+          '위험한 상황도 오히려 즐기는 타입'
+        ],
+        background: '센트럴 구역의 어떤 다정한 할머니에게 거두어졌다. 현재는 할머니와 함께 놀아드리고 청소 등을 도와가며 오손도손 살고 있다.',
+        traits: [
+          '껌을 자주 씹음',
+          '유도리 있고 자유로운 사람을 좋아하는 취향임'
+        ]
+      },
+      {
+        id: 'isaac',
+        name: '아이작',
+        engName: 'Isaac',
+        age: '26세',
+        height: '175cm',
+        role: '해커',
+        residence: '센트럴 구역 거주',
+        avatarUrl: 'https://raw.githubusercontent.com/ibinno0810/cyber/refs/heads/main/Issac.png',
+        exterior: [
+          '은발',
+          '청안'
+        ],
+        personality: [
+          '평소엔 무기력하고 반응이 옅음',
+          '감정 표현이 적고 늘어져 있음',
+          '관심 분야가 나오면 갑자기 말이 많아짐',
+          '덕후 기질이 강함',
+          '좋아하는 주제에서는 열정적이고 디테일함'
+        ],
+        background: '네트워크와 데이터 흐름 분석을 다루는 실력 있는 프리랜서 해커이다.',
+        traits: [
+          '칭찬을 해주면 아주 좋아함',
+          '어려운 과제를 즐김',
+          '자주 취미로 블루코어 금융지구를 해킹해 봄'
+        ]
+      },
+      {
+        id: 'archer',
+        name: '아처',
+        engName: 'Archer',
+        age: '38세',
+        height: '177cm',
+        role: '엔지니어',
+        residence: '언더 구역 거주',
+        avatarUrl: 'https://raw.githubusercontent.com/ibinno0810/cyber/refs/heads/main/Archer.png',
+        exterior: [
+          '어깨까지 오는 금발',
+          '밀색 눈',
+          '양쪽 팔이 의수',
+          '곱상한 외모'
+        ],
+        personality: [
+          '대부분의 일에 시큰둥함',
+          '말수 적고 반응이 건조함',
+          '귀찮아하는 태도가 기본값이지만 은근히 챙겨줌',
+          '냉소적인 유머를 자주 씀'
+        ],
+        background: '과거 센트럴 구역에 살았지만, 그곳의 유행과 경쟁에 지쳐 스스로 언더 구역으로 내려왔으며 현재의 삶에 만족해하고 있다.',
+        traits: [
+          '언더 구역 뒷골목에 작은 가게를 내고 살아가는 중임',
+          '장사를 열심히 하지는 않지만, 그래도 자기 일에 책임감과 사랑이 있음'
+        ]
+      },
+      {
+        id: 'colvin',
+        name: '콜빈',
+        engName: 'Colvin',
+        age: '30세',
+        height: '178cm',
+        role: '나이트워커 소속 용병',
+        residence: '언더 구역 거주',
+        avatarUrl: 'https://raw.githubusercontent.com/ibinno0810/cyber/refs/heads/main/Corvin.png',
+        exterior: [
+          '시크릿투톤 머리카락 (안은 초록, 겉은 검정)',
+          '초록색 눈',
+          '핑크 하트 선글라스',
+          '여우상',
+          '능글맞은 웃음',
+          '겉으론 말라 보이지만 실전 압축 근육이 있음'
+        ],
+        personality: [
+          '평소엔 능글맞고 장난 많음',
+          '사람 놀리는 거 좋아함',
+          '여흥과 재미를 추구함',
+          '체결받은 자기 일은 확실히 함',
+          '중요한 순간엔 진지해짐'
+        ],
+        background: '언더 구역의 고아로 태어나 흘러가는 대로 살다 보니 용병이 되었다. 스스로 자신의 삶을 속으론 약간 후회하지만, 그냥 이 정도면 괜찮지 하고 생각하며 살아가고 있다.',
+        traits: [
+          '곱상한 외모와 다르게 격투술에 매우 능통함',
+          '언더 구역의 무법자로 이름을 날리나 본인은 전혀 신경 쓰지 않고 슬렁슬렁 돌아다님',
+          '미래에 대한 생각이 적은 편임'
+        ]
+      },
+      {
+        id: 'unknown',
+        name: '언노운',
+        engName: 'Unknown',
+        age: '?세',
+        height: '200cm',
+        role: '청소로봇',
+        residence: '언더 구역 거주',
+        avatarUrl: 'https://raw.githubusercontent.com/ibinno0810/cyber/refs/heads/main/Unknown.png',
+        exterior: [
+          '머리 파츠가 없음',
+          '검은색 부품',
+          '검은색 후드',
+          '등 뒤 큰 도구가방 (청소도구를 들고 다님)'
+        ],
+        personality: [
+          '감정 표현이 크지 않음',
+          '감성적 공감보다는 이해 기반의 공감이 강함',
+          '상대의 필요를 분석해서 챙겨줌',
+          '정은 많지만 표현이 서둠',
+          '말보다 행동으로 아끼는 타입이며 조용히 옆을 지켜주는 느낌임',
+          '냉정해 보이지만 사실 굉장히 헌신적임'
+        ],
+        background: '불량품으로 조립된 후 러스트야드에 버려졌으나, 전원이 다 나가지 않고 방치되어 있다 정신을 차린 후 본래 생겨난 이유대로 언더 구역을 청소하며 돌아다니고 있다.',
+        traits: [
+          '이름이 없음 (지어지기 전에 버려짐)',
+          '자신을 단순 청소 로봇이라 생각하지만 실체는 경호까지 가능한 정예 사이보그임'
+        ]
+      }
+    ];
+
+    // 2. Active States
+    let currentDistrict = 'crown';
+    let currentRegionFilter = 'ALL';
+    let currentSelectedCharId = 'xavier';
+
+    // 3. Page Start Initializer
+    window.onload = function() {
+      // Clock start
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      // Audio Frequency dynamic bars setup
+      setupFrequencyBars();
+
+      // Random Logs simulator start
+      setupLogSimulator();
+
+      // Render default lists
+      selectDistrict('crown');
+      updateCharacterList();
+      selectCharacter('xavier');
+    };
+
+    // 4. Clock update function
+    function updateClock() {
+      const liveClock = document.getElementById('live-clock');
+      if (liveClock) {
+        const now = new Date();
+        liveClock.innerText = now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
+      }
+    }
+
+    // 5. Setup dynamic audio bars
+    function setupFrequencyBars() {
+      const container = document.getElementById('bars-container');
+      if (!container) return;
+      container.innerHTML = '';
+      
+      const barCount = 18;
+      for (let i = 0; i < barCount; i++) {
+        const bar = document.createElement('span');
+        bar.className = `w-[6px] h-2 transition-all duration-300 ${i % 2 === 0 ? 'bg-[#ff0055]/85' : 'bg-[#00f3ff]/75'}`;
+        bar.id = `freq-bar-${i}`;
+        container.appendChild(bar);
+      }
+
+      setInterval(() => {
+        const db = (80 + Math.random() * 8).toFixed(1);
+        const dbText = document.getElementById('frequency-db');
+        if (dbText) dbText.innerText = `${db} dB`;
+
+        for (let i = 0; i < barCount; i++) {
+          const bar = document.getElementById(`freq-bar-${i}`);
+          if (bar) {
+            const h = Math.max(4, Math.floor(Math.random() * 20) + 4);
+            bar.style.height = `${h}px`;
+          }
+        }
+      }, 300);
+    }
+
+    // 6. Setup realtime log roll
+    function setupLogSimulator() {
+      const logsPool = [
+        { cat: 'SYS', msg: '센트럴 금융 지구 암화 자금 230,000 Cr 익명 거래 포착' },
+        { cat: 'SEC', msg: '나이트워커 용병 [콜빈] 센트럴 구역 진입 신호 센서 감지됨' },
+        { cat: 'DEC', msg: '기밀 가문 계보 데이터 백업 복구 요청 전송됨' },
+        { cat: 'SYS', msg: '[언노운] 러스트야드 청소 루트 이탈 - 가속 모드 감지' },
+        { cat: 'SEC', msg: '치안 장교 [에이단] 크라운 장비 불량 기밀 보고서 수하 중' },
+        { cat: 'DEC', msg: '노바테크 연구원 [엘로이] 미인가 하강 프로토콜 승인 감지' },
+        { cat: 'SYS', msg: '제이비어 대표 - 의회 입각 승인 파일 조작 루머 심사 중' }
+      ];
+
+      const logFeed = document.getElementById('log-feed');
+      
+      setInterval(() => {
+        const randomLog = logsPool[Math.floor(Math.random() * logsPool.length)];
+        const now = new Date();
+        const timeStr = now.toTimeString().split(' ')[0];
+        
+        let colorClasses = 'bg-[#00f3ff]/10 text-[#00f3ff]';
+        if (randomLog.cat === 'SEC') colorClasses = 'bg-amber-500/10 text-amber-400';
+        if (randomLog.cat === 'DEC') colorClasses = 'bg-[#ff0055]/10 text-[#ff0055]';
+
+        if (logFeed) {
+          logFeed.innerHTML = `
+            <div class="flex gap-1 items-start text-[10px] uppercase font-mono leading-none py-0.5 opacity-0 transition-opacity duration-300" id="latest-sim-log">
+              <span class="text-slate-500">${timeStr}</span>
+              <span class="px-1 text-[8px] font-bold rounded ${colorClasses}">${randomLog.cat}</span>
+              <span class="text-[#c0c5d0] truncate">${randomLog.msg}</span>
+            </div>
+          `;
+          setTimeout(() => {
+            const row = document.getElementById('latest-sim-log');
+            if (row) row.classList.remove('opacity-0');
+          }, 50);
+        }
+      }, 6200);
+    }
+
+    // 7. District Selector Engine
+    function selectDistrict(id) {
+      currentDistrict = id;
+      const data = DISTRICTS_DATA[id];
+
+      // Update Highlight borders in skyscraper
+      ['crown', 'central', 'under'].forEach(dId => {
+        const btn = document.getElementById(`btn-${dId}`);
+        const badge = document.getElementById(`badge-${dId}`);
+        if (!btn || !badge) return;
+
+        if (dId === id) {
+          if (id === 'crown') {
+            btn.className = "w-full text-left p-4 rounded-lg border transition-all cursor-pointer relative group border-amber-500 text-amber-400 bg-[#1e1710] shadow-[0_0_15px_rgba(245,158,11,0.15)]";
+            badge.className = "w-8 h-8 rounded flex items-center justify-center font-bold font-mono text-sm border bg-amber-500/20 border-amber-500 text-amber-400";
+          } else if (id === 'central') {
+            btn.className = "w-full text-left p-4 rounded-lg border transition-all cursor-pointer relative group border-[#00f3ff] text-[#00f3ff] bg-[#0f1b24] shadow-[0_0_15px_rgba(0,186,195,0.15)]";
+            badge.className = "w-8 h-8 rounded flex items-center justify-center font-bold font-mono text-sm border bg-[#00f3ff]/20 border-[#00f3ff] text-[#00f3ff]";
+          } else {
+            btn.className = "w-full text-left p-4 rounded-lg border transition-all cursor-pointer relative group border-[#ff0055] text-[#ff0055] bg-[#1b0b14] shadow-[0_0_15px_rgba(255,0,85,0.15)]";
+            badge.className = "w-8 h-8 rounded flex items-center justify-center font-bold font-mono text-sm border bg-[#ff0055]/20 border-[#ff0055] text-[#ff0055]";
+          }
+        } else {
+          // Inactive buttons style reset
+          let hoverBorder = 'hover:border-amber-500/40';
+          if (dId === 'central') hoverBorder = 'hover:border-[#00f3ff]/40';
+          if (dId === 'under') hoverBorder = 'hover:border-[#ff0055]/40';
+
+          btn.className = `w-full text-left p-4 rounded-lg border transition-all cursor-pointer relative group bg-[#05060a]/80 border-slate-900 ${hoverBorder} text-slate-500 hover:text-slate-300`;
+          badge.className = "w-8 h-8 rounded flex items-center justify-center font-bold font-mono text-sm border bg-slate-950 border-slate-800 text-slate-500";
+        }
+      });
+
+      // Update right details Screen Panel text
+      const nameEl = document.getElementById('district-name');
+      const subEl = document.getElementById('district-subtitle');
+      const lvlEl = document.getElementById('district-level-badge');
+      const popEl = document.getElementById('district-pop');
+      const secEl = document.getElementById('district-security');
+      const gradientEl = document.getElementById('district-gradient-highlight');
+      const envEl = document.getElementById('district-environment-text');
+
+      if (nameEl) nameEl.innerText = data.name;
+      if (subEl) subEl.innerText = data.sub;
+      if (lvlEl) {
+        lvlEl.innerText = `${data.level} - SECTOR DOSIER`;
+        // color check
+        lvlEl.className = `text-[9px] font-bold tracking-widest uppercase font-mono ${
+          id === 'crown' ? 'text-amber-500' : id === 'central' ? 'text-[#00f3ff]' : 'text-[#ff0055]'
+        }`;
+      }
+      if (popEl) popEl.innerText = data.population;
+      if (secEl) {
+        secEl.innerText = data.security;
+        secEl.className = id === 'crown' ? 'text-amber-500' : id === 'central' ? 'text-[#00f3ff]' : 'text-[#ff0055]';
+      }
+      if (envEl) {
+        envEl.innerText = `주요 환경 특징: ${data.environment}`;
+      }
+
+      // Graduate edge background glow
+      if (gradientEl) {
+        gradientEl.className = `absolute top-0 left-0 right-0 h-10 bg-gradient-to-b opacity-10 pointer-events-none ${
+          id === 'crown' ? 'from-amber-500' : id === 'central' ? 'from-[#00f3ff]' : 'from-[#ff0055]'
+        }`;
+      }
+
+      // Render bullet points (Point by point clean design)
+      const bulletsContainer = document.getElementById('district-bullets');
+      if (bulletsContainer) {
+        bulletsContainer.innerHTML = '';
+        data.descPoints.forEach(point => {
+          const row = document.createElement('div');
+          row.className = "flex items-start gap-2";
+          
+          let glowDot = 'bg-amber-400 shadow-[0_0_6px_#f59e0b]';
+          if (id === 'central') glowDot = 'bg-[#00f3ff] shadow-[0_0_6px_#00f3ff]';
+          if (id === 'under') glowDot = 'bg-[#ff0055] shadow-[0_0_6px_#ff0055]';
+
+          row.innerHTML = `
+            <span class="w-1 h-1 rounded-full mt-1.5 flex-shrink-0 ${glowDot}"></span>
+            <p class="font-sans text-[11.5px] font-normal leading-relaxed text-slate-300">${point}</p>
+          `;
+          bulletsContainer.appendChild(row);
+        });
+      }
+
+      // Render key places
+      const placesGrid = document.getElementById('district-places-grid');
+      if (placesGrid) {
+        placesGrid.innerHTML = '';
+        
+        let borderClass = 'border-amber-500/10 hover:border-amber-500/20 col-span-4';
+        if (id === 'central') borderClass = 'border-[#00f3ff]/10 hover:border-[#00f3ff]/20 col-span-6';
+        if (id === 'under') borderClass = 'border-[#ff0055]/10 hover:border-[#ff0055]/20 col-span-6';
+
+        data.places.forEach(place => {
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-lg border bg-[#05060a]/40 flex flex-col justify-between space-y-1.5 transition-all ${borderClass}`;
+          
+          card.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="p-1 rounded bg-slate-950/80 border border-slate-900/60 block">
+                <svg class="w-4 h-4 ${place.iconColor}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${place.iconPath}"></path>
+                </svg>
+              </span>
+              <h5 class="font-bold text-xs text-slate-200 tracking-tight font-mono">${place.name}</h5>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed font-sans font-light">${place.desc}</p>
+          `;
+          placesGrid.appendChild(card);
+        });
+      }
+
+      // Cross link with Personnel Database search!
+      // Sync region filters dynamically
+      const targetRegion = id.toUpperCase();
+      setFilterRegion(targetRegion, false); // false inhibits infinite callback
+    }
+
+    // 8. User Region filter tab
+    function setFilterRegion(region, syncDistrict = true) {
+      currentRegionFilter = region;
+
+      // Swap active tab visual
+      const tabIds = ['ALL', 'CROWN', 'CENTRAL', 'UNDER'];
+      tabIds.forEach(tId => {
+        const element = document.getElementById(`tab-${tId}`);
+        if (!element) return;
+
+        if (tId === region) {
+          element.className = "px-2.5 py-1 rounded text-[10px] uppercase font-bold transition-all cursor-pointer bg-[#00f3ff]/15 text-[#00f3ff] border border-[#00f3ff]/50 shadow-[0_0_8px_rgba(0,243,255,0.15)]";
+        } else {
+          element.className = "px-2.5 py-1 rounded text-[10px] uppercase font-bold transition-all cursor-pointer bg-[#05060a] text-slate-500 border border-[#1a1c23] hover:text-slate-400 hover:border-slate-700";
+        }
+      });
+
+      // Filter character listings
+      updateCharacterList();
+
+      // Sync upward to District skyscraper map if user triggered directly from character tabs
+      if (syncDistrict && region !== 'ALL') {
+        const distId = region.toLowerCase();
+        if (currentDistrict !== distId) {
+          selectDistrict(distId);
+        }
+      }
+    }
+
+    // 9. Input control and character lists update
+    function clearSearch() {
+      const input = document.getElementById('char-search-input');
+      if (input) {
+        input.value = '';
+        updateCharacterList();
+      }
+    }
+
+    function updateCharacterList() {
+      const searchInput = document.getElementById('char-search-input');
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+      
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) {
+        if (query) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
+
+      const container = document.getElementById('character-list-box');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      // Korean residence matcher dictionary
+      const regionKeywords = {
+        CROWN: '크라운',
+        CENTRAL: '센트럴',
+        UNDER: '언더'
+      };
+
+      const filtered = CHARACTERS_DATA.filter(char => {
+        // region match
+        if (currentRegionFilter !== 'ALL') {
+          const keyword = regionKeywords[currentRegionFilter];
+          const matches = char.residence.includes(currentRegionFilter) || 
+                          char.residence.toLowerCase().includes(currentRegionFilter.toLowerCase()) ||
+                          char.residence.includes(keyword);
+          if (!matches) return false;
+        }
+
+        // text match
+        if (query) {
+          const nameMatch = char.name.toLowerCase().includes(query) || char.engName.toLowerCase().includes(query);
+          const roleMatch = char.role.toLowerCase().includes(query);
+          const backgroundMatch = char.background.toLowerCase().includes(query);
+          const traitMatch = char.traits.some(t => t.toLowerCase().includes(query));
+          const extMatch = char.exterior.some(e => e.toLowerCase().includes(query));
+          
+          if (!nameMatch && !roleMatch && !backgroundMatch && !traitMatch && !extMatch) return false;
+        }
+
+        return true;
+      });
+
+      // Update counters
+      const countEl = document.getElementById('filtered-chars-count');
+      if (countEl) countEl.innerText = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center border border-dashed border-slate-800 rounded bg-slate-950/20 text-slate-600 font-mono text-xs">
+            일치하는 인명 프로필이 없음. // NO_LOGS_FOUND
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(char => {
+        const isSelected = char.id === currentSelectedCharId;
+        const row = document.createElement('button');
+        row.className = `w-full text-left p-3.5 rounded-lg border transition-all duration-300 flex items-center gap-3 relative overflow-hidden group cursor-pointer ${
+          isSelected
+            ? 'bg-[#0a0c14] border-[#00f3ff] shadow-[0_0_12px_rgba(0,243,255,0.15)]'
+            : 'bg-[#05060a]/50 border-[#1a1c23] hover:border-[#00f3ff]/40 hover:bg-[#0a0c14]/30'
+        }`;
+        row.onclick = () => selectCharacter(char.id);
+
+        row.innerHTML = `
+          <div class="absolute top-0 bottom-0 left-0 w-1 transition-all ${
+            isSelected ? 'bg-[#00f3ff]' : 'bg-transparent'
+          }"></div>
+
+          <!-- Thumbnail -->
+          <div class="w-11 h-11 rounded-lg border border-[#1a1c23] bg-[#05060a] overflow-hidden relative flex-shrink-0">
+            <img
+              src="${char.avatarUrl}"
+              alt="${char.name}"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span class="font-sans font-bold text-slate-200 text-sm truncate flex items-center gap-1.5">
+                ${char.name} <span class="text-[10px] text-slate-500 font-mono font-normal">@${char.engName}</span>
+              </span>
+              <span class="text-[10px] text-slate-500 font-mono">${char.age}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 font-mono truncate font-light">${char.role}</div>
+          </div>
+        `;
+
+        container.appendChild(row);
+      });
+    }
+
+    // 10. Select Active Character
+    function selectCharacter(id) {
+      currentSelectedCharId = id;
+      
+      // refresh the side list highlight borders
+      const siblingNodes = document.getElementById('character-list-box').children;
+      updateCharacterList(); // simpler approach is re-rendering with new ID index
+      
+      const char = CHARACTERS_DATA.find(c => c.id === id);
+      if (!char) return;
+
+      // Update Portrait, titles and system ids rightside
+      const pImg = document.getElementById('char-portrait');
+      if (pImg) {
+        pImg.src = char.avatarUrl;
+        pImg.alt = char.name;
+      }
+      
+      const labelId = document.getElementById('char-sys-id');
+      if (labelId) labelId.innerText = `S-UNIT: #${char.id.toUpperCase()}072`;
+
+      const txtName = document.getElementById('char-name');
+      const txtEng = document.getElementById('char-eng-name');
+      const txtRole = document.getElementById('char-role');
+      const txtAge = document.getElementById('char-age');
+      const txtHeight = document.getElementById('char-height');
+      const txtResidence = document.getElementById('char-residence');
+      const txtBackground = document.getElementById('char-background');
+
+      if (txtName) txtName.innerText = char.name;
+      if (txtEng) txtEng.innerText = `(${char.engName})`;
+      if (txtRole) txtRole.innerText = char.role;
+      if (txtAge) txtAge.innerText = char.age;
+      if (txtHeight) txtHeight.innerText = char.height;
+      if (txtResidence) txtResidence.innerText = char.residence;
+      if (txtBackground) txtBackground.innerText = char.background;
+
+      // Populate Exteriors bullet points
+      const extList = document.getElementById('char-exterior-list');
+      if (extList) {
+        extList.innerHTML = '';
+        char.exterior.forEach(text => {
+          const li = document.createElement('li');
+          li.className = "text-xs text-slate-300 flex items-start gap-2 leading-relaxed";
+          li.innerHTML = `
+            <span class="text-amber-400 text-xs font-mono select-none">✦</span>
+            <span>${text}</span>
+          `;
+          extList.appendChild(li);
+        });
+      }
+
+      // Populate Personality bullet points
+      const perList = document.getElementById('char-personality-list');
+      if (perList) {
+        perList.innerHTML = '';
+        char.personality.forEach(text => {
+          const li = document.createElement('li');
+          li.className = "text-xs text-slate-300 flex items-start gap-2 leading-relaxed";
+          li.innerHTML = `
+            <span class="text-[#00f3ff] text-xs font-mono select-none">✦</span>
+            <span>${text}</span>
+          `;
+          perList.appendChild(li);
+        });
+      }
+
+      // Populate Special Biometrics bullet points
+      const traitsList = document.getElementById('char-traits-list');
+      if (traitsList) {
+        traitsList.innerHTML = '';
+        char.traits.forEach(text => {
+          const li = document.createElement('li');
+          li.className = "text-xs text-slate-300 flex items-start gap-2.5 leading-relaxed";
+          li.innerHTML = `
+            <span class="flex-shrink-0 w-1.5 h-1.5 bg-[#ff0055] rounded-full mt-1.5"></span>
+            <span>${text}</span>
+          `;
+          traitsList.appendChild(li);
+        });
+      }
+    }
+
+    // 11. Lightbox Control
+    function zoomActivePortrait() {
+      const char = CHARACTERS_DATA.find(c => c.id === currentSelectedCharId);
+      if (!char) return;
+
+      const modal = document.getElementById('image-lightbox');
+      const zoomImg = document.getElementById('lightbox-zoom-img');
+      const modalTitle = document.getElementById('lightbox-char-title');
+      const modalSubtitle = document.getElementById('lightbox-char-subtitle');
+      const modalMeta = document.getElementById('lightbox-char-meta');
+
+      if (modal && zoomImg) {
+        zoomImg.src = char.avatarUrl;
+        if (modalTitle) modalTitle.innerText = `${char.name} (${char.engName})`;
+        if (modalSubtitle) modalSubtitle.innerText = `— ${char.role}`;
+        if (modalMeta) modalMeta.innerText = `RESIDENCE: ${char.residence} | HEIGHT: ${char.height}`;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('image-lightbox');
+      if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }
+    }
+
+    // Esc Key listener for modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+  </script>
+</body>
+</html>
